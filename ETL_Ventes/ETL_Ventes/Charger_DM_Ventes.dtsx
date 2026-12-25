@@ -1,0 +1,1216 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/24/2026 11:46:41 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="HAWHAW"
+  DTS:CreatorName="HAWHAW\cp"
+  DTS:DTSID="{34F9F116-0BD2-4894-B90E-3129D0F5512F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Charger_DM_Ventes"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{AF431627-04DD-4FC4-AF31-983E9625599A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{3FE528CD-F56E-4E85-B56C-9C443BA211C5}"
+      DTS:ObjectName="Gestionnaire de connexions Excel">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\cp\Documents\Big Data &amp; Analytics\Projet Power BI GI3 2026 2027\Atelier_Ventes\data\Client.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Gestionnaire de connexions Excel 1]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{411B9164-C6EE-4BE5-A6BD-5B076431DD5A}"
+      DTS:ObjectName="Gestionnaire de connexions Excel 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\cp\Documents\Big Data &amp; Analytics\Projet Power BI GI3 2026 2027\Atelier_Ventes\data\Produit.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[HAWHAW\DS2.DM_Ventes]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{75DC2CB3-A0AB-44DF-A430-E3943B990EE2}"
+      DTS:ObjectName="HAWHAW\DS2.DM_Ventes">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=HAWHAW\DS2;Initial Catalog=DM_Ventes;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Charger_DM_Ventes-{75DC2CB3-A0AB-44DF-A430-E3943B990EE2}HAWHAW\DS2.DM_Ventes;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Extraire Client"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{AB1BC435-4BC4-4F5F-A48F-659B4D01D7EF}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extraire Client"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extraire Client\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Client]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire Client\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[HAWHAW\DS2.DM_Ventes]"
+                  connectionManagerRefId="Package.ConnectionManagers[HAWHAW\DS2.DM_Ventes]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ID_Client]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ID_Client"
+                      externalMetadataColumnId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_Client]"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[ID_Client]" />
+                    <inputColumn
+                      refId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nom_Client]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nom_Client"
+                      externalMetadataColumnId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Client]"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[Nom_Client]" />
+                    <inputColumn
+                      refId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Ville]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Ville"
+                      externalMetadataColumnId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ville]"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[Ville]" />
+                    <inputColumn
+                      refId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Region]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Region"
+                      externalMetadataColumnId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Region]"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[Region]" />
+                    <inputColumn
+                      refId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Segment]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Segment"
+                      externalMetadataColumnId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Segment]"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[Segment]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_Client]"
+                      dataType="wstr"
+                      length="20"
+                      name="ID_Client" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Client]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nom_Client" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ville]"
+                      dataType="wstr"
+                      length="100"
+                      name="Ville" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="100"
+                      name="Region" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Segment]"
+                      dataType="wstr"
+                      length="50"
+                      name="Segment" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extraire Client\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire Client\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire Client\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire Client\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire Client\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extraire Client\Source Excel"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="Source Excel"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Client$</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire Client\Source Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  connectionManagerRefId="Package.ConnectionManagers[Gestionnaire de connexions Excel]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[ID_Client]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[ID_Client]"
+                      length="255"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[ID_Client]"
+                      name="ID_Client"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[Nom_Client]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Nom_Client]"
+                      length="255"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[Nom_Client]"
+                      name="Nom_Client"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[Ville]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Ville]"
+                      length="255"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[Ville]"
+                      name="Ville"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[Region]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Region]"
+                      length="255"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[Region]"
+                      name="Region"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[Segment]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Segment]"
+                      length="255"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].Columns[Segment]"
+                      name="Segment"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[ID_Client]"
+                      dataType="wstr"
+                      length="255"
+                      name="ID_Client" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Nom_Client]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nom_Client" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Ville]"
+                      dataType="wstr"
+                      length="255"
+                      name="Ville" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="255"
+                      name="Region" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Segment]"
+                      dataType="wstr"
+                      length="255"
+                      name="Segment" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ID_Client]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ID_Client]"
+                      name="ID_Client" />
+                    <outputColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Nom_Client]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Nom_Client]"
+                      name="Nom_Client" />
+                    <outputColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Ville]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Ville]"
+                      name="Ville" />
+                    <outputColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Region]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Region]"
+                      name="Region" />
+                    <outputColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Segment]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Segment]"
+                      name="Segment" />
+                    <outputColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire Client\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extraire Client.Paths[Sortie de source Excel]"
+              endId="Package\Extraire Client\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source Excel"
+              startId="Package\Extraire Client\Source Excel.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extraire Produit"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{07773649-289D-450C-BFF0-165EF5BEC3F8}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extraire Produit"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extraire Produit\Conversion de données"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="Conversion de données"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Extraire Produit\Conversion de données.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extraire Produit\Conversion de données.Inputs[Entrée de conversion de données].Columns[Prix_Unitaire]"
+                      cachedDataType="r8"
+                      cachedName="Prix_Unitaire"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Prix_Unitaire]" />
+                    <inputColumn
+                      refId="Package\Extraire Produit\Conversion de données.Inputs[Entrée de conversion de données].Columns[Cout_Unitaire]"
+                      cachedDataType="r8"
+                      cachedName="Cout_Unitaire"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Cout_Unitaire]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extraire Produit\Conversion de données.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\Extraire Produit\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire Produit\Conversion de données.Outputs[Sortie de conversion de données].Columns[T_Prix_Unitaire]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Extraire Produit\Conversion de données.Outputs[Sortie de conversion de données].Columns[T_Prix_Unitaire]"
+                      name="T_Prix_Unitaire"
+                      precision="19"
+                      scale="4"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Prix_Unitaire]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Extraire Produit\Conversion de données.Outputs[Sortie de conversion de données].Columns[T_Cout_Unitaire]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Extraire Produit\Conversion de données.Outputs[Sortie de conversion de données].Columns[T_Cout_Unitaire]"
+                      name="T_Cout_Unitaire"
+                      precision="19"
+                      scale="4"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Cout_Unitaire]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Extraire Produit\Conversion de données.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\Extraire Produit\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire Produit\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire Produit\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire Produit\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire Produit\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extraire Produit\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Produit]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire Produit\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[HAWHAW\DS2.DM_Ventes]"
+                  connectionManagerRefId="Package.ConnectionManagers[HAWHAW\DS2.DM_Ventes]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ID_Produit]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ID_Produit"
+                      externalMetadataColumnId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_Produit]"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[ID_Produit]" />
+                    <inputColumn
+                      refId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nom_Produit]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nom_Produit"
+                      externalMetadataColumnId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Produit]"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Nom_Produit]" />
+                    <inputColumn
+                      refId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Categorie]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Categorie"
+                      externalMetadataColumnId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Categorie]"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Categorie]" />
+                    <inputColumn
+                      refId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[T_Prix_Unitaire]"
+                      cachedDataType="numeric"
+                      cachedName="T_Prix_Unitaire"
+                      cachedPrecision="19"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Prix_Unitaire]"
+                      lineageId="Package\Extraire Produit\Conversion de données.Outputs[Sortie de conversion de données].Columns[T_Prix_Unitaire]" />
+                    <inputColumn
+                      refId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[T_Cout_Unitaire]"
+                      cachedDataType="numeric"
+                      cachedName="T_Cout_Unitaire"
+                      cachedPrecision="19"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Cout_Unitaire]"
+                      lineageId="Package\Extraire Produit\Conversion de données.Outputs[Sortie de conversion de données].Columns[T_Cout_Unitaire]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_Produit]"
+                      dataType="wstr"
+                      length="20"
+                      name="ID_Produit" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Produit]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nom_Produit" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Categorie]"
+                      dataType="wstr"
+                      length="50"
+                      name="Categorie" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Prix_Unitaire]"
+                      dataType="numeric"
+                      name="Prix_Unitaire"
+                      precision="19"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Cout_Unitaire]"
+                      dataType="numeric"
+                      name="Cout_Unitaire"
+                      precision="19"
+                      scale="4" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extraire Produit\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire Produit\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire Produit\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire Produit\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire Produit\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extraire Produit\Source Excel"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Source Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source Excel"
+              name="Source Excel"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">Produit$</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappage des paramètres de la commande SQL en variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extraire Produit\Source Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Gestionnaire de connexions Excel 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[Gestionnaire de connexions Excel 1]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel]"
+                  name="Sortie de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[ID_Produit]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[ID_Produit]"
+                      length="255"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[ID_Produit]"
+                      name="ID_Produit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Nom_Produit]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Nom_Produit]"
+                      length="255"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Nom_Produit]"
+                      name="Nom_Produit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Categorie]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Categorie]"
+                      length="255"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Categorie]"
+                      name="Categorie"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Prix_Unitaire]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Prix_Unitaire]"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Prix_Unitaire]"
+                      name="Prix_Unitaire"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Cout_Unitaire]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Cout_Unitaire]"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].Columns[Cout_Unitaire]"
+                      name="Cout_Unitaire"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[ID_Produit]"
+                      dataType="wstr"
+                      length="255"
+                      name="ID_Produit" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Nom_Produit]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nom_Produit" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Categorie]"
+                      dataType="wstr"
+                      length="255"
+                      name="Categorie" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Prix_Unitaire]"
+                      dataType="r8"
+                      name="Prix_Unitaire" />
+                    <externalMetadataColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel].ExternalColumns[Cout_Unitaire]"
+                      dataType="r8"
+                      name="Cout_Unitaire" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ID_Produit]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ID_Produit]"
+                      name="ID_Produit" />
+                    <outputColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Nom_Produit]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Nom_Produit]"
+                      name="Nom_Produit" />
+                    <outputColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Categorie]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Categorie]"
+                      name="Categorie" />
+                    <outputColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Prix_Unitaire]"
+                      dataType="r8"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Prix_Unitaire]"
+                      name="Prix_Unitaire" />
+                    <outputColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Cout_Unitaire]"
+                      dataType="r8"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[Cout_Unitaire]"
+                      name="Cout_Unitaire" />
+                    <outputColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extraire Produit\Source Excel.Outputs[Sortie d'erreur de source Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extraire Produit.Paths[Sortie de conversion de données]"
+              endId="Package\Extraire Produit\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de conversion de données"
+              startId="Package\Extraire Produit\Conversion de données.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\Extraire Produit.Paths[Sortie de source Excel]"
+              endId="Package\Extraire Produit\Conversion de données.Inputs[Entrée de conversion de données]"
+              name="Sortie de source Excel"
+              startId="Package\Extraire Produit\Source Excel.Outputs[Sortie de source Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Vider les tables"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{6D1B24B1-0364-4AD6-BBB4-72AA2B9BF77A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Vider les tables"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{75DC2CB3-A0AB-44DF-A430-E3943B990EE2}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.Fact_Ventes;&#xA;DELETE FROM dbo.Dim_Client;&#xA;DELETE FROM dbo.Dim_Produit;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{B4BDD1FC-CBCD-4EF9-9635-43B7217C0A22}"
+      DTS:From="Package\Vider les tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Extraire Client" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{BD45E914-B7C9-4298-89A6-D5FE2F42F830}"
+      DTS:From="Package\Extraire Client"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\Extraire Produit" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\Vider les tables"
+          TopLeft="61.2499972619117,35.5789469777713" />
+        <NodeLayout
+          Size="146.666666666667,42.6666666666667"
+          Id="Package\Extraire Client"
+          TopLeft="223.124990025536,100.578946264084" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="213.249997261912,56.9122803111046">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="83.2083260969571,43.6666659529795"
+              Start="0,0"
+              End="83.2083260969571,36.1666659529795">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="79.2083260969571,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="79.2083260969571,0"
+                    Point2="83.2083260969571,0"
+                    Point3="83.2083260969571,4" />
+                  <mssgle:LineSegment
+                    End="83.2083260969571,36.1666659529795" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="153.333333333334,42.6666666666667"
+          Id="Package\Extraire Produit"
+          TopLeft="471.874978905544,105.824560336734" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="369.791656692202,124.535086633743">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="102.083322213342,0"
+              Start="0,0"
+              End="94.583322213342,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="94.583322213342,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Extraire Client">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="142.666666666667,42.6666666666667"
+          Id="Package\Extraire Client\Source Excel"
+          TopLeft="94.3749957811088,35.5789469777713" />
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package\Extraire Client\Destination OLE DB"
+          TopLeft="344.374984605238,94.4210515948545" />
+        <EdgeLayout
+          Id="Package\Extraire Client.Paths[Sortie de source Excel]"
+          TopLeft="237.041662447775,56.9122803111046">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="107.333322157463,58.8421046170832"
+              Start="0,0"
+              End="99.8333221574629,58.8421046170832">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="49.6666610787314,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="49.6666610787314,0"
+                    Point2="53.6666610787314,0"
+                    Point3="53.6666610787314,4" />
+                  <mssgle:LineSegment
+                    End="53.6666610787314,54.8421046170832" />
+                  <mssgle:CubicBezierSegment
+                    Point1="53.6666610787314,54.8421046170832"
+                    Point2="53.6666610787314,58.8421046170832"
+                    Point3="57.6666610787314,58.8421046170832" />
+                  <mssgle:LineSegment
+                    End="99.8333221574629,58.8421046170832" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extraire Client\Source Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extraire Client\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Extraire Produit">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="182.666666666667,61.3333333333334"
+          Id="Package\Extraire Produit\Source Excel"
+          TopLeft="100.999996989966,61.9999981522561" />
+        <NodeLayout
+          Size="192,42.6666666666667"
+          Id="Package\Extraire Produit\Conversion de données"
+          TopLeft="433.999987065792,106.999996811152" />
+        <EdgeLayout
+          Id="Package\Extraire Produit.Paths[Sortie de source Excel]"
+          TopLeft="283.666663656632,92.6666648189227">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="150.33332340916,35.6666653255622"
+              Start="0,0"
+              End="142.83332340916,35.6666653255622">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="71.1666617045801,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="71.1666617045801,0"
+                    Point2="75.1666617045801,0"
+                    Point3="75.1666617045801,4" />
+                  <mssgle:LineSegment
+                    End="75.1666617045801,31.6666653255622" />
+                  <mssgle:CubicBezierSegment
+                    Point1="75.1666617045801,31.6666653255622"
+                    Point2="75.1666617045801,35.6666653255622"
+                    Point3="79.1666617045801,35.6666653255622" />
+                  <mssgle:LineSegment
+                    End="142.83332340916,35.6666653255622" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package\Extraire Produit\Destination OLE DB"
+          TopLeft="710.999978810549,167.99999499321" />
+        <EdgeLayout
+          Id="Package\Extraire Produit.Paths[Sortie de conversion de données]"
+          TopLeft="625.999987065792,128.333330144485">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84.999991744757,60.9999981820584"
+              Start="0,0"
+              End="77.499991744757,60.9999981820584">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="38.4999958723785,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="38.4999958723785,0"
+                    Point2="42.4999958723785,0"
+                    Point3="42.4999958723785,4" />
+                  <mssgle:LineSegment
+                    End="42.4999958723785,56.9999981820584" />
+                  <mssgle:CubicBezierSegment
+                    Point1="42.4999958723785,56.9999981820584"
+                    Point2="42.4999958723785,60.9999981820584"
+                    Point3="46.4999958723785,60.9999981820584" />
+                  <mssgle:LineSegment
+                    End="77.499991744757,60.9999981820584" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extraire Produit\Source Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extraire Produit\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
