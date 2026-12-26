@@ -1,0 +1,50 @@
+// Modélisation > Nouvelle table
+Calendrier =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2025, 1, 1 ), DATE ( 2025, 12, 31 ) ),
+    "Annee", YEAR ( [Date] ),
+    "MoisNum", MONTH ( [Date] ),
+    "Mois", FORMAT ( [Date], "MMMM", "fr-FR" ),
+    "Trimestre", "T" & QUARTER ( [Date] )
+)
+
+// Après création des relations, copier chaque bloc séparément
+// dans Fact_Ventes > Nouvelle mesure.
+
+CA =
+SUMX (
+    Fact_Ventes,
+    Fact_Ventes[Quantite] * RELATED ( Dim_Produit[Prix_Unitaire] )
+        * ( 1 - Fact_Ventes[Remise] )
+)
+
+Cout Total =
+SUMX ( Fact_Ventes, Fact_Ventes[Quantite] * RELATED ( Dim_Produit[Cout_Unitaire] ) )
+
+Marge = [CA] - [Cout Total]
+
+Taux de Marge = DIVIDE ( [Marge], [CA] )
+
+Nb Ventes = COUNTROWS ( Fact_Ventes )
+
+Panier Moyen = DIVIDE ( [CA], [Nb Ventes] )
+
+CA Informatique =
+CALCULATE ( [CA], Dim_Produit[Categorie] = "Informatique" )
+
+Part CA Produit =
+DIVIDE ( [CA], CALCULATE ( [CA], ALL ( Dim_Produit ) ) )
+
+CA Cumule = TOTALYTD ( [CA], Calendrier[Date] )
+
+CA Mois Precedent =
+CALCULATE ( [CA], DATEADD ( Calendrier[Date], -1, MONTH ) )
+
+Evolution % =
+DIVIDE ( [CA] - [CA Mois Precedent], [CA Mois Precedent] )
+
+Rang Client =
+IF (
+    ISINSCOPE ( Dim_Client[Nom_Client] ) && NOT ISBLANK ( [CA] ),
+    RANKX ( ALLSELECTED ( Dim_Client[Nom_Client] ), [CA], , DESC, DENSE )
+)
